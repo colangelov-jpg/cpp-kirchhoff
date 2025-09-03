@@ -154,11 +154,11 @@ public:
         for (int i = 0; i < nbMailles + 1; i++) {
             double courantBranche;
             if (i == 0) {
-                courantBranche = courantsMailles[i];
+                courantBranche = -courantsMailles[i];  // Inversé
             } else if (i == nbMailles) {
-                courantBranche = -courantsMailles[i-1];
+                courantBranche = courantsMailles[i-1];  // Inversé
             } else {
-                courantBranche = courantsMailles[i-1] - courantsMailles[i];
+                courantBranche = -(courantsMailles[i] - courantsMailles[i-1]);  // Inversé
             }
             
             cout << "I_branche_" << i+1 << " = " << courantBranche << " A";
@@ -184,6 +184,6 @@ int main() {
     circuit.saisirDonnees();
     circuit.resoudreSysteme();
     circuit.afficherResultats();
-// vérifier le signe des courants ils ne sont peut être pas correctes - les valeurs oui elles sont correctes 
+    // vérifier le signe des courants ils ne sont peut être pas correctes - les valeurs oui elles sont correctes 
     return 0;
 }
